@@ -26,7 +26,7 @@ sidebar: false
 
 ![新旧博客对比](https://img.cdn.sugarat.top/mdImg/MTY3NTU3NDk0OTI2Ng==675574949266~fmt.webp)
 
-风格借鉴了 [reco](https://vuepress-theme-reco.recoluan.com/) ，[掘金](https://juejin.cn/)，[surmon](https://surmon.me/)等等，组件部分用了 [element-plus](https://element-plus.gitee.io/zh-CN/)
+风格借鉴了 [reco](https://vuepress-theme-reco.recoluan.com/) ，[掘金](https://juejin.cn/)，[surmon](https://surmon.me/)等等，组件部分用了 [element-plus](https://element-plus.org/zh-CN/)
 
 
 ## 已支持功能
@@ -63,7 +63,7 @@ sidebar: false
 * [surmon](https://surmon.me/) 
 * [@vue/theme](https://github.com/vuejs/theme)
 * [vitest](https://vitest.dev/)
-* [element-plus](https://element-plus.gitee.io/zh-CN/)
+* [element-plus](https://element-plus.org/zh-CN/)
 * [charles7c.github.io](https://github.com/Charles7c/charles7c.github.io)
 * [vitepress-blog-zaun](https://github.com/clark-cui/vitepress-blog-zaun)
 * [vuejs/blog](https://github.com/vuejs/blog/tree/main)
