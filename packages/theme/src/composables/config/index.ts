@@ -598,7 +598,7 @@ export namespace Theme {
     /**
      * 自定义文章封面图的提取规则
      * - Array 形式：额外扫描指定标签的属性作为图片来源
-     * - Function 形式：接收文档内容，返回封面地址（返回空时回退到默认提取）
+     * - Function 形式：接收文档内容，返回封面地址（返回空或抛错时回退到默认提取）
      */
     coverRule?: CoverRule
     groupIcon?: {

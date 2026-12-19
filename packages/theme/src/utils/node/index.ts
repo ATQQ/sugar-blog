@@ -15,27 +15,133 @@ function isBase64ImageURL(url: string) {
   return regex.test(url)
 }
 
-const imageRegex = /!\[.*?\]\((.*?)\s*(".*?")?\)/
-const htmlImageRegex = /<img\b[^>]*?\bsrc\s*=\s*["']([^"']+)["']/i
+interface CoverCandidate {
+  index: number
+  url: string
+}
+
+interface SkipRange {
+  start: number
+  end: number
+}
 
 function escapeRegExp(str: string) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
-function matchCustomImage(content: string, rules: Theme.CoverRuleItem[]) {
-  let first: { index: number; url: string } | undefined
+function collectSkipRanges(content: string) {
+  const ranges: SkipRange[] = []
+  const fenceOpen = /^([ \t]*)(`{3,}|~{3,})(.*)$/
+  let inFence = false
+  let fenceMarker = ''
+  let fenceStart = 0
+  let offset = 0
+
+  for (const line of content.split('\n')) {
+    const lineStart = offset
+    const lineEnd = offset + line.length
+    const match = line.match(fenceOpen)
+    if (!inFence && match) {
+      inFence = true
+      fenceMarker = match[2]
+      fenceStart = lineStart
+    }
+    else if (
+      inFence
+      && match
+      && match[2][0] === fenceMarker[0]
+      && match[2].length >= fenceMarker.length
+    ) {
+      ranges.push({ start: fenceStart, end: lineEnd })
+      inFence = false
+    }
+    offset = lineEnd + 1
+  }
+  if (inFence) {
+    ranges.push({ start: fenceStart, end: content.length })
+  }
+
+  const inlineCodeRegex = /`[^`\n]+`/g
+  let inlineMatch = inlineCodeRegex.exec(content)
+  while (inlineMatch) {
+    if (!isIndexInRanges(inlineMatch.index, ranges)) {
+      ranges.push({
+        start: inlineMatch.index,
+        end: inlineMatch.index + inlineMatch[0].length
+      })
+    }
+    inlineMatch = inlineCodeRegex.exec(content)
+  }
+
+  return ranges
+}
+
+function isIndexInRanges(index: number, ranges: SkipRange[]) {
+  return ranges.some(range => index >= range.start && index < range.end)
+}
+
+function isLikelyHtmlCoverURL(url: string) {
+  if (!url || url === '...' || url === 'url') {
+    return false
+  }
+  // HTML 内联 data URL 常见于二维码、图标，不作为自动封面
+  if (url.startsWith('data:')) {
+    return false
+  }
+  return true
+}
+
+function extractQuotedAttr(tagSource: string, attr: string) {
+  const attrRegex = new RegExp(
+    `(?:^|\\s)${escapeRegExp(attr)}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`,
+    'i'
+  )
+  const match = tagSource.match(attrRegex)
+  return match?.[1] || match?.[2] || ''
+}
+
+function findFirstMarkdownImage(content: string) {
+  // 保持历史行为：Markdown 图片仍按原文首次出现提取
+  const match = content.match(/!\[.*?\]\((.*?)\s*(".*?")?\)/)
+  if (!match?.[1]) {
+    return undefined
+  }
+  return { index: match.index ?? 0, url: match[1] }
+}
+
+function findFirstTagImage(
+  content: string,
+  tag: string,
+  attr: string,
+  skipRanges: SkipRange[],
+  options?: { htmlCover?: boolean }
+) {
+  if (!tag || !attr) {
+    return undefined
+  }
+  const tagRegex = new RegExp(`<${escapeRegExp(tag)}(?=[\\s/>])[^>]*>`, 'gi')
+  let match = tagRegex.exec(content)
+  while (match) {
+    if (!isIndexInRanges(match.index, skipRanges)) {
+      const url = extractQuotedAttr(match[0], attr)
+      if (url && (!options?.htmlCover || isLikelyHtmlCoverURL(url))) {
+        return { index: match.index, url }
+      }
+    }
+    match = tagRegex.exec(content)
+  }
+  return undefined
+}
+
+function matchCustomImage(content: string, rules: Theme.CoverRuleItem[], skipRanges: SkipRange[]) {
+  let first: CoverCandidate | undefined
   for (const { element, attr } of rules) {
-    const regex = new RegExp(
-      `<${escapeRegExp(element)}\\b[^>]*?\\b${escapeRegExp(attr)}\\s*=\\s*["']([^"']+)["']`,
-      'i'
-    )
-    const match = content.match(regex)
-    if (!match?.[1]) {
+    const match = findFirstTagImage(content, element, attr, skipRanges, { htmlCover: true })
+    if (!match) {
       continue
     }
-    const index = match.index ?? 0
-    if (!first || index < first.index) {
-      first = { index, url: match[1] }
+    if (!first || match.index < first.index) {
+      first = match
     }
   }
   return first
@@ -52,21 +158,27 @@ export function getFirstImagURLFromMD(content: string, route: string, coverRule?
 
   // 函数形式的自定义规则优先级最高，返回有效地址时直接使用
   if (typeof coverRule === 'function') {
-    url = coverRule(content) || ''
+    try {
+      url = coverRule(content) || ''
+    }
+    catch {
+      url = ''
+    }
   }
 
   if (!url) {
-    const candidates: Array<{ index: number; url: string }> = []
-    const mdMatch = content.match(imageRegex)
-    if (mdMatch?.[1]) {
-      candidates.push({ index: mdMatch.index ?? 0, url: mdMatch[1] })
+    const skipRanges = collectSkipRanges(content)
+    const candidates: CoverCandidate[] = []
+    const mdMatch = findFirstMarkdownImage(content)
+    if (mdMatch) {
+      candidates.push(mdMatch)
     }
-    const htmlMatch = content.match(htmlImageRegex)
-    if (htmlMatch?.[1]) {
-      candidates.push({ index: htmlMatch.index ?? 0, url: htmlMatch[1] })
+    const htmlMatch = findFirstTagImage(content, 'img', 'src', skipRanges, { htmlCover: true })
+    if (htmlMatch) {
+      candidates.push(htmlMatch)
     }
     if (Array.isArray(coverRule)) {
-      const customMatch = matchCustomImage(content, coverRule)
+      const customMatch = matchCustomImage(content, coverRule, skipRanges)
       if (customMatch) {
         candidates.push(customMatch)
       }

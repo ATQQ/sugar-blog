@@ -2301,6 +2301,8 @@ interface ImageStyleConfig {
 - Markdown 图片语法：`![alt](url)`
 - HTML `img` 标签：`<img src="url" />`
 
+HTML `img` 会跳过代码块、行内代码中的示例，以及 `data:` 图片（如二维码、图标）。
+
 如果文章中使用的是自定义组件（如 `img-auto-parallax`）或其他自定义逻辑，可以通过 `coverRule` 扩展提取规则。
 
 * type：`CoverRule`
@@ -2344,6 +2346,7 @@ type CoverRule = CoverRuleItem[] | ((content: string) => string | undefined)
 
 - **数组形式**：规则与默认规则共同生效，最终取文档中出现位置最靠前的图片
 - **函数形式**：优先级最高，返回非空地址时直接使用，否则回退到默认提取
+- 相对路径的 HTML / 自定义组件图片，建议放到 `public` 目录，或在 frontmatter 中手动设置 `cover`
 
 ## formatShowDate
 * Type: `FormatShowDate`
