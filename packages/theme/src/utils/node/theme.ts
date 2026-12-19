@@ -4,7 +4,7 @@ import { getDefaultTitle, getFileLastModifyTime, getTextSummary, getVitePressPag
 import type { SiteConfig } from 'vitepress'
 import type { Theme } from '../../composables/config/index'
 import { formatDate, shuffleArray } from '../client'
-import { getFirstImagURLFromMD } from './index'
+import { getFirstImagURLFromMD } from './cover'
 
 export function patchDefaultThemeSideBar(cfg?: Partial<Theme.BlogConfig>) {
   return cfg?.blog !== false && cfg?.recommend !== false
