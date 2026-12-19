@@ -2293,6 +2293,61 @@ interface ImageStyleConfig {
 ```
 :::
 
+## coverRule
+自定义文章封面图的提取规则。
+
+未在文章 frontmatter 中手动设置 `cover` 时，默认会取文章中出现的**第一张图片**，默认支持以下两种写法：
+
+- Markdown 图片语法：`![alt](url)`
+- HTML `img` 标签：`<img src="url" />`
+
+HTML `img` 会跳过代码块、行内代码中的示例，以及 `data:` 图片（如二维码、图标）。
+
+如果文章中使用的是自定义组件（如 `img-auto-parallax`）或其他自定义逻辑，可以通过 `coverRule` 扩展提取规则。
+
+* type：`CoverRule`
+
+:::code-group
+```ts [数组形式：按标签和属性提取]
+const blogTheme = getThemeConfig({
+  coverRule: [
+    // 扫描 <img-auto-parallax src="..."> 中的 src 作为封面候选
+    { element: 'img-auto-parallax', attr: 'src' }
+  ]
+})
+```
+
+```ts [函数形式：完全自定义]
+const blogTheme = getThemeConfig({
+  coverRule(content) {
+    // 参数为文章原文，返回图片地址；返回空字符串或 undefined 时回退到默认提取
+    const match = content.match(/data-cover="(.*?)"/)
+    return match?.[1]
+  }
+})
+```
+
+```ts [type]
+interface CoverRuleItem {
+  /**
+   * 标签名，如 img-auto-parallax
+   */
+  element: string
+  /**
+   * 用于提取图片地址的属性名，如 src
+   */
+  attr: string
+}
+type CoverRule = CoverRuleItem[] | ((content: string) => string | undefined)
+```
+:::
+
+说明：
+
+- **数组形式**：规则与默认规则共同生效，最终取文档中出现位置最靠前的图片
+- **函数形式**：优先级最高，返回非空地址时直接使用，否则回退到默认提取
+- 相对路径的 HTML / 自定义组件图片，建议放到 `public` 目录，或在 frontmatter 中手动设置 `cover`
+
 ## formatShowDate
 * Type: `FormatShowDate`
 用于自定义日期显示。

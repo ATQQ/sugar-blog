@@ -595,6 +595,12 @@ export namespace Theme {
      * 渲染时替换图片地址
      */
     imageStyle?: ImageStyleConfig
+    /**
+     * 自定义文章封面图的提取规则
+     * - Array 形式：额外扫描指定标签的属性作为图片来源
+     * - Function 形式：接收文档内容，返回封面地址（返回空或抛错时回退到默认提取）
+     */
+    coverRule?: CoverRule
     groupIcon?: {
       customIcon: Record<string, string>
     } | false
@@ -752,6 +758,18 @@ export namespace Theme {
      */
     coverPreview?: ReplaceRule | ReplaceRule[]
   }
+
+  export interface CoverRuleItem {
+    /**
+     * 标签名，如 img-auto-parallax
+     */
+    element: string
+    /**
+     * 用于提取图片地址的属性名，如 src
+     */
+    attr: string
+  }
+  export type CoverRule = CoverRuleItem[] | ((content: string) => string | undefined)
 
   export interface HomeTagsConfig {
     /**

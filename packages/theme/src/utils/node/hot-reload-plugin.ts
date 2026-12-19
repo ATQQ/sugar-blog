@@ -25,7 +25,7 @@ export function themeReloadPlugin() {
       server.watcher.on('add', async (path) => {
         // TODO: rewrite 和 动态路由兼容
         const route = generateRoute(path)
-        const meta = await getArticleMeta(path, route, blogConfig?.timeZone)
+        const meta = await getArticleMeta(path, route, blogConfig?.timeZone, { coverRule: blogConfig?.coverRule })
         blogConfig.pagesData.push({
           route,
           meta
@@ -39,7 +39,7 @@ export function themeReloadPlugin() {
         const { data: frontmatter } = grayMatter(fileContent, {
           excerpt: true,
         })
-        const meta = await getArticleMeta(path, route, blogConfig?.timeZone)
+        const meta = await getArticleMeta(path, route, blogConfig?.timeZone, { coverRule: blogConfig?.coverRule })
         const matched = blogConfig.pagesData.find(v => v.route === route)
 
         // 自动生成的部分属性不参与比较，避免刷新频繁
