@@ -92,10 +92,6 @@ html.dark {
     transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), opacity 0.25s ease;
   }
 
-  .VPSidebar .curtain {
-    display: none;
-  }
-
   /* 消除侧边栏顶部空分组占位与多余留白 */
   .VPSidebar .group:not(:has(.text)),
   .VPSidebar .group:empty,
