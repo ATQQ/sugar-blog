@@ -4,7 +4,7 @@ import { getDefaultTitle, getFileLastModifyTime, getTextSummary, getVitePressPag
 import type { SiteConfig } from 'vitepress'
 import type { Theme } from '../../composables/config/index'
 import { formatDate, shuffleArray } from '../client'
-import { getFirstImagURLFromMD } from './index'
+import { getFirstImagURLFromMD } from './cover'
 
 export function patchDefaultThemeSideBar(cfg?: Partial<Theme.BlogConfig>) {
   return cfg?.blog !== false && cfg?.recommend !== false
@@ -29,6 +29,7 @@ const defaultTimeZoneOffset = new Date().getTimezoneOffset() / -60
 export async function getArticleMeta(filepath: string, route: string, timeZone = defaultTimeZoneOffset, ops?: {
   baseContent?: string
   cacheDir?: string
+  coverRule?: Theme.CoverRule
 }) {
   const fileContent = ops?.baseContent || await fs.promises.readFile(filepath, 'utf-8')
   const cacheDir = ops?.cacheDir
@@ -75,7 +76,7 @@ export async function getArticleMeta(filepath: string, route: string, timeZone =
   // TODO: 耦合信息优化
   meta.cover
     = meta.cover
-    ?? (getFirstImagURLFromMD(fileContent, route))
+    ?? (getFirstImagURLFromMD(fileContent, route, ops?.coverRule))
 
   // 是否发布 默认发布
   if (meta.publish === false) {
@@ -93,10 +94,12 @@ export async function getArticles(cfg: Partial<Theme.BlogConfig>, vpConfig: Site
     const metaPromise = (isDynamic && dynamicRoute)
       ? getArticleMeta(filepath, originRoute, cfg?.timeZone, {
         baseContent: renderDynamicMarkdown(filepath, dynamicRoute.params, dynamicRoute.content),
-        cacheDir: vpConfig.cacheDir
+        cacheDir: vpConfig.cacheDir,
+        coverRule: cfg?.coverRule
       })
       : getArticleMeta(filepath, originRoute, cfg?.timeZone, {
-        cacheDir: vpConfig.cacheDir
+        cacheDir: vpConfig.cacheDir,
+        coverRule: cfg?.coverRule
       })
 
     // 提前获取，有缓存取缓存

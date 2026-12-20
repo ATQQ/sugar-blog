@@ -1,40 +1,8 @@
-import path from 'node:path'
-import { joinPath, normalizePath } from '@sugarat/theme-shared'
-
 export function aliasObjectToArray(obj: Record<string, string>) {
   return Object.entries(obj).map(([find, replacement]) => ({
     find,
     replacement
   }))
-}
-
-function isBase64ImageURL(url: string) {
-  // Base64 图片链接的格式为 data:image/[image format];base64,[Base64 编码的数据]
-  const regex = /^data:image\/[a-z]+;base64,/
-  return regex.test(url)
-}
-
-const imageRegex = /!\[.*?\]\((.*?)\s*(".*?")?\)/
-
-/**
- * 从文档内容中提取封面
- * @param content 文档内容
- */
-export function getFirstImagURLFromMD(content: string, route: string) {
-  const url = content.match(imageRegex)?.[1]
-  const isHTTPSource = url && url.startsWith('http')
-  if (!url) {
-    return ''
-  }
-
-  if (isHTTPSource || isBase64ImageURL(url)) {
-    return url
-  }
-
-  const paths = joinPath('/', route).split('/')
-  paths.splice(paths.length - 1, 1)
-  const relativePath = url.startsWith('/') ? url : path.join(paths.join('/') || '', url)
-  return joinPath('/', normalizePath(relativePath))
 }
 
 export function debounce(func: any, delay = 1000) {

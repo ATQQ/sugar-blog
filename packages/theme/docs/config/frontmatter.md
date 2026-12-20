@@ -298,7 +298,7 @@ cover: false
 
 ![图片](https://img.cdn.sugarat.top/mdImg/MTY3MzE4NTk3MDM3OQ==673185970379~fmt.webp)
 
-未指定时，默认取文章中出现的第一张图片
+未指定时，默认取文章中出现的第一张图片，支持 Markdown 图片语法和 HTML `<img src="url">`。自定义组件可通过全局配置 [coverRule](./global.md#coverrule) 扩展。
 
 同时如果手动设置了，封面将同时在文章页展示
 
