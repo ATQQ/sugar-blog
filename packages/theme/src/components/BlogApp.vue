@@ -1,9 +1,9 @@
 <script setup lang="ts" name="BlogApp">
 import Theme from 'vitepress/theme'
 import { useData, useRoute, withBase } from 'vitepress'
-import { computed, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useDarkTransition } from '../hooks/useDarkTransition'
-import { useArticles, useBlogInfoCollapsible, useBlogThemeMode, useDarkTransitionConfig, useRecommendConfig, useShowRecommend } from '../composables/config/blog'
+import { useArticles, useBlogInfoCollapsible, useBlogThemeMode, useDarkTransitionConfig, useSidebarConfig } from '../composables/config/blog'
 import { useSidebarToggle } from '../composables/sidebar'
 import BlogHomeInfo from './BlogHomeInfo.vue'
 import BlogHomeBanner from './BlogHomeBanner.vue'
@@ -22,19 +22,24 @@ const docs = useArticles()
 const route = useRoute()
 const layout = computed(() => frontmatter.value.layout)
 const isBlogTheme = useBlogThemeMode()
-const showRecommend = useShowRecommend()
-const recommendConfig = useRecommendConfig()
+const hasSidebar = ref(false)
+function syncHasSidebar() {
+  hasSidebar.value = typeof document !== 'undefined' && !!document.querySelector('.VPSidebar')
+}
+onMounted(syncHasSidebar)
+watch(() => route.path, () => nextTick(syncHasSidebar))
+const sidebarConfig = useSidebarConfig()
 const { isSidebarCollapsed, isSidebarAutoHidden, expand, collapse, setAutoHidden } = useSidebarToggle({
-  collapsed: recommendConfig.value?.collapsed,
+  collapsed: sidebarConfig.value?.collapsed,
 })
-const collapsible = computed(() => recommendConfig.value?.collapsible ?? true)
-const expandText = computed(() => recommendConfig.value?.expandText ?? '展开')
-const collapseText = computed(() => recommendConfig.value?.collapseText ?? '收起')
+const collapsible = computed(() => sidebarConfig.value?.collapsible ?? true)
+const expandText = computed(() => sidebarConfig.value?.expandText ?? '展开')
+const collapseText = computed(() => sidebarConfig.value?.collapseText ?? '收起')
 const sidebarDisabled = computed(() => frontmatter.value.sidebar === false)
 const showSidebarToggle = computed(() =>
   // useBlogThemeMode() 返回的是 boolean，不是 ref
   !!isBlogTheme
-  && showRecommend.value
+  && hasSidebar.value
   && layout.value !== 'home'
   && !sidebarDisabled.value
   && !isSidebarAutoHidden.value

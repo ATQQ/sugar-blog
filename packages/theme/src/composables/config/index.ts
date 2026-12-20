@@ -152,6 +152,29 @@ export namespace Theme {
     nextText?: string
     empty?: string | boolean
   }
+  export interface SidebarConfig {
+    /**
+     * 是否支持展开/收起侧边栏
+     * @default true
+     */
+    collapsible?: boolean
+    /**
+     * 初始状态是否默认收起
+     * @default false
+     */
+    collapsed?: boolean
+    /**
+     * 收起按钮悬停文案
+     * @default '收起'
+     */
+    collapseText?: string
+    /**
+     * 展开按钮悬停文案
+     * @default '展开'
+     */
+    expandText?: string
+  }
+
   export interface RecommendArticle {
     title?: string
     pageSize?: number
@@ -213,26 +236,6 @@ export namespace Theme {
      * @default 'directory'
      */
     mode?: 'home' | 'directory'
-    /**
-     * 是否支持展开/收起侧边栏
-     * @default true
-     */
-    collapsible?: boolean
-    /**
-     * 初始状态是否默认收起
-     * @default false
-     */
-    collapsed?: boolean
-    /**
-     * 收起按钮文案
-     * @default '收起'
-     */
-    collapseText?: string
-    /**
-     * 展开按钮悬停文案
-     * @default '展开'
-     */
-    expandText?: string
     /**
      * 侧栏标题旁搜索按钮悬停文案
      * @default '搜索文章'
@@ -501,6 +504,10 @@ export namespace Theme {
      * artalk: https://artalk.js.org/
      */
     comment?: CommentConfig | false
+    /**
+     * 侧边栏展开/收起配置
+     */
+    sidebar?: SidebarConfig
     /**
      * 阅读文章左侧的推荐文章（替代默认的sidebar）
      */

@@ -118,6 +118,11 @@ export function useShowRecommend() {
   })
 }
 
+export function useSidebarConfig() {
+  const blogConfig = useBlogConfig()
+  return computed(() => blogConfig.value?.sidebar)
+}
+
 export function useAlertConfig() {
   const blogConfig = useBlogConfig()
   return computed(() => blogConfig.value?.alert)
