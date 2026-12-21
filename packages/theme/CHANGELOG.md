@@ -1,5 +1,13 @@
 # @sugarat/theme
 
+## 0.5.34
+
+### Patch Changes
+
+- feat: 新增 `coverRule` 配置，支持自定义封面图提取规则，默认同时识别 Markdown 图片与 HTML `<img>`（#494）
+- feat: 新增顶层 `sidebar` 配置，统一控制侧边栏收起/展开，`recommend: false` 时默认侧边栏同样可用；`recommend` 下的旧折叠配置仍兼容但已废弃（#496）
+- fix: 恢复侧边栏 curtain，避免滚动内容与顶部导航栏重叠（#495）
+
 ## 0.5.33
 
 ### Patch Changes

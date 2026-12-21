@@ -1,5 +1,11 @@
 # 我的博客内容
 
+## 2.0.95
+
+### Patch Changes
+
+- @sugarat/theme@0.5.34
+
 ## 2.0.94
 
 ### Patch Changes

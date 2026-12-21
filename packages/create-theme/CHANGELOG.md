@@ -1,5 +1,11 @@
 # @sugarat/create-theme
 
+## 0.0.114
+
+### Patch Changes
+
+- chore: update template theme version to `@sugarat/theme@^0.5.34`
+
 ## 0.0.113
 
 ### Patch Changes

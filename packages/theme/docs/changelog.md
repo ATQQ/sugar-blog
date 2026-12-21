@@ -1,6 +1,6 @@
 ---
 title: 更新日志
-description: 最近更新（v0.5.33） ⏰ 2026/11/10：修复搜索结果无法滚动、方向键跳回第一项
+description: 最近更新（v0.5.34） ⏰ 2026/12/21：新增顶层 sidebar 折叠配置与 coverRule 封面提取规则
 author: 粥里有勺糖
 top: 3
 tag: 日志
@@ -26,6 +26,14 @@ bun update @sugarat/theme
 bun install vitepress@latest
 ```
 :::
+
+## 0.5.34 (2026/12/21)
+
+### Patch Changes
+
+- feat: 新增 `coverRule` 配置，支持自定义封面图提取规则，默认同时识别 Markdown 图片与 HTML `<img>`（[#494](https://github.com/ATQQ/sugar-blog/pull/494)）
+- feat: 新增顶层 `sidebar` 配置，统一控制侧边栏收起/展开，`recommend: false` 时默认侧边栏同样可用；`recommend` 下的旧折叠配置仍兼容但已废弃（[#496](https://github.com/ATQQ/sugar-blog/pull/496)）
+- fix: 恢复侧边栏 curtain，避免滚动内容与顶部导航栏重叠（[#495](https://github.com/ATQQ/sugar-blog/pull/495)）
 
 ## 0.5.33 (2026/11/10)
 
