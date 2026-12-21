@@ -156,4 +156,11 @@ export function checkConfig(cfg?: Partial<Theme.BlogConfig>) {
   if (!Array.isArray(friendConfig) && friendConfig?.random) {
     friendConfig.list = shuffleArray(friendConfig.list)
   }
+
+  const recommend = cfg?.recommend || undefined
+  const legacySidebarKeys = (['collapsible', 'collapsed', 'collapseText', 'expandText'] as const)
+    .filter(key => recommend?.[key] !== undefined)
+  if (legacySidebarKeys.length) {
+    console.warn(`[sugarat-theme] recommend.${legacySidebarKeys.join(' / recommend.')} 已废弃，请迁移至 sidebar 配置（同时配置时以 sidebar 为准）。详见 https://theme.sugarat.top/config/global.html#sidebar`)
+  }
 }

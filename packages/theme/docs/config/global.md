@@ -849,6 +849,61 @@ export default defineConfig({
   },
 })
 ```
+## sidebar
+
+侧边栏展开/收起配置（同时作用于 VitePress 默认侧边栏与推荐文章侧边栏）
+
+::: code-group
+
+```ts [default]
+// 默认配置如下，即默认生效配置，无需再设置
+const blogTheme = getThemeConfig({
+  sidebar: {
+    collapsible: true,
+    collapsed: false,
+    collapseText: '收起',
+    expandText: '展开'
+  }
+})
+```
+
+```ts [type]
+interface SidebarConfig {
+  /**
+   * 是否支持展开/收起侧边栏
+   * @default true
+   */
+  collapsible?: boolean
+  /**
+   * 初始状态是否默认收起
+   * @default false
+   */
+  collapsed?: boolean
+  /**
+   * 收起按钮悬停文案
+   * @default '收起'
+   */
+  collapseText?: string
+  /**
+   * 展开按钮悬停文案
+   * @default '展开'
+   */
+  expandText?: string
+}
+```
+
+:::
+
+通过 `collapsible` 属性可控制是否支持侧边栏收起/展开：
+* 默认开启（`collapsible: true`），侧栏右缘会展示贴分割线的极简箭头「收起」按钮；收起后左侧边缘同位置展示「展开」箭头。可通过 `collapseText` / `expandText` 自定义悬停文案。
+* 设置为 `collapsible: false` 时关闭展开/收起引导，侧栏始终保持展开。
+* 点击收起后，侧边栏向左滑出隐藏，页面主体内容自动平滑延展。
+* 可通过 `collapsed: true` 设置默认收起状态；用户手动操作后的状态会记录在本地。
+
+:::warning 旧配置兼容
+`recommend` 下的 `collapsible`、`collapsed`、`collapseText`、`expandText` 已废弃但仍然生效，启动时会给出迁移提示。同时配置时以 `sidebar` 为准，建议迁移至 `sidebar`。
+:::
+
 ## recommend
 
 * Type: `false | RecommendArticle`
@@ -870,10 +925,6 @@ const blogTheme = getThemeConfig({
     mode: 'directory',
     pagination: 'pager',
     search: false,
-    collapsible: true,
-    collapsed: false,
-    collapseText: '收起',
-    expandText: '展开',
     searchText: '搜索文章',
     searchPlaceholder: '搜索文章标题',
     searchEmpty: '暂无文章',
@@ -890,7 +941,6 @@ const blogTheme = getThemeConfig({
     style: 'card',
     sort: 'filename', // 文件名排序
     // empty: false // false时无推荐文章不展示此模块
-    // collapsible: false // 关闭展开/收起引导按钮
     // search: true // 开启标题搜索
     // pagination: 'next', nextText: '换一组' // 使用旧版「换一组」分页
   }
@@ -959,26 +1009,6 @@ interface RecommendArticle {
    * @default 'directory'
    */
   mode?: 'home' | 'directory'
-  /**
-   * 是否支持展开/收起侧边栏
-   * @default true
-   */
-  collapsible?: boolean
-  /**
-   * 初始状态是否默认收起
-   * @default false
-   */
-  collapsed?: boolean
-  /**
-   * 收起按钮悬停文案
-   * @default '收起'
-   */
-  collapseText?: string
-  /**
-   * 展开按钮悬停文案
-   * @default '展开'
-   */
-  expandText?: string
   /**
    * 侧栏标题旁搜索按钮悬停文案
    * @default '搜索文章'
@@ -1050,18 +1080,13 @@ const blogTheme = getThemeConfig({
 
 :::
 
-### 列表来源与收起展开
+### 列表来源与分页
 
 通过 `mode` 属性可以控制侧边栏文章列表的数据来源：
 * `'directory'`（默认）：仅展示与当前文章同目录或具有相同分类/推荐标签的关联文章。
 * `'home'`：按照首页文章列表的顺序展示所有文章（置顶优先 + 日期倒序），方便用户在文章页直接切换阅读其他文章，无需每次都返回首页。
 
-通过 `collapsible` 属性可控制是否支持侧边栏收起/展开：
-* 默认开启（`collapsible: true`），侧栏右缘会展示贴分割线的极简箭头「收起」按钮；收起后左侧边缘同位置展示「展开」箭头。可通过 `collapseText` / `expandText` 自定义悬停文案。
-* 设置为 `collapsible: false` 时关闭展开/收起引导，侧栏始终保持展开。
-* 点击收起后，侧边栏向左滑出隐藏，页面主体内容自动平滑延展。
-* 可通过 `collapsed: true` 设置默认收起状态；用户手动操作后的状态会记录在本地。
-* 侧边栏底部默认预留 160px 空间，避免遮挡左下方的桌宠等内容，可通过 `bottomOffset`（数字或 CSS 长度值）自定义。
+侧边栏底部默认预留 160px 空间，避免遮挡左下方的桌宠等内容，可通过 `bottomOffset`（数字或 CSS 长度值）自定义。
 
 分页样式通过 `pagination` 切换：
 * 默认 `'pager'`：右上角页码胶囊，支持上一页、下一页和点击页码输入跳转。
