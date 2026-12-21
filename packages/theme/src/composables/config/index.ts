@@ -237,6 +237,22 @@ export namespace Theme {
      */
     mode?: 'home' | 'directory'
     /**
+     * @deprecated 请使用 sidebar.collapsible，同时配置时以 sidebar 为准
+     */
+    collapsible?: boolean
+    /**
+     * @deprecated 请使用 sidebar.collapsed，同时配置时以 sidebar 为准
+     */
+    collapsed?: boolean
+    /**
+     * @deprecated 请使用 sidebar.collapseText，同时配置时以 sidebar 为准
+     */
+    collapseText?: string
+    /**
+     * @deprecated 请使用 sidebar.expandText，同时配置时以 sidebar 为准
+     */
+    expandText?: string
+    /**
      * 侧栏标题旁搜索按钮悬停文案
      * @default '搜索文章'
      */

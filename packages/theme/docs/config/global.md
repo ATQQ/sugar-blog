@@ -900,7 +900,9 @@ interface SidebarConfig {
 * 点击收起后，侧边栏向左滑出隐藏，页面主体内容自动平滑延展。
 * 可通过 `collapsed: true` 设置默认收起状态；用户手动操作后的状态会记录在本地。
 
-> 原 `recommend` 下的 `collapsible`、`collapsed`、`collapseText`、`expandText` 已迁移至 `sidebar`。
+:::warning 旧配置兼容
+`recommend` 下的 `collapsible`、`collapsed`、`collapseText`、`expandText` 已废弃但仍然生效，启动时会给出迁移提示。同时配置时以 `sidebar` 为准，建议迁移至 `sidebar`。
+:::
 
 ## recommend
 

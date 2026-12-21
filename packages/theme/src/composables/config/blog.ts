@@ -120,7 +120,17 @@ export function useShowRecommend() {
 
 export function useSidebarConfig() {
   const blogConfig = useBlogConfig()
-  return computed(() => blogConfig.value?.sidebar)
+  return computed<Theme.SidebarConfig>(() => {
+    const sidebar = blogConfig.value?.sidebar
+    // 兼容 recommend 下的旧配置
+    const recommend = blogConfig.value?.recommend || undefined
+    return {
+      collapsible: sidebar?.collapsible ?? recommend?.collapsible,
+      collapsed: sidebar?.collapsed ?? recommend?.collapsed,
+      collapseText: sidebar?.collapseText ?? recommend?.collapseText,
+      expandText: sidebar?.expandText ?? recommend?.expandText,
+    }
+  })
 }
 
 export function useAlertConfig() {
