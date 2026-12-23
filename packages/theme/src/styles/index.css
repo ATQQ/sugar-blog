@@ -87,6 +87,25 @@ html.dark {
   }
 }
 
+/* 侧栏分组折叠/展开动画（VitePress 2 的 .items 为 ul，子项为 li） */
+.VPSidebarItem .items {
+  display: grid !important;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.VPSidebarItem.collapsed .items {
+  grid-template-rows: 0fr;
+}
+.VPSidebarItem .items > li {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+.VPSidebarItem.collapsed .items > li {
+  opacity: 0;
+}
+
 @media screen and (min-width: 960px) {
   /* VitePress scoped 的 .VPSidebar 权重更高，需用 !important 覆盖，
      否则实际仍是 opacity 0.5s + transform 0.25s，展开时侧栏到位后仍半透明闪烁 */
