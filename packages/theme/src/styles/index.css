@@ -88,21 +88,10 @@ html.dark {
 }
 
 @media screen and (min-width: 960px) {
-  /* VitePress 1.x 的 scoped .VPSidebar 权重更高，需用 !important 覆盖，
-     否则实际是 opacity 0.5s + transform 0.25s，展开时侧栏到位后仍半透明闪烁 */
+  /* VitePress scoped 的 .VPSidebar 权重更高，需用 !important 覆盖，
+     否则实际仍是 opacity 0.5s + transform 0.25s，展开时侧栏到位后仍半透明闪烁 */
   html .VPSidebar {
     transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), opacity 0.25s ease !important;
-  }
-
-  /* 底线已铺满整行，去掉 VitePress 1.x 标题区自带的下边框，避免侧栏列叠成两层 */
-  html .VPNavBar.has-sidebar .title {
-    border-bottom-color: transparent !important;
-  }
-
-  /* VitePress 1.x 目录栏按钮行高为 24px（总高 48px），与 VitePress 2 / recommend 模式的
-     28px（总高 52px）不一致，导致与左侧首个分类底边错位；按 2 倍行高补齐 */
-  html .VPLocalNav .VPLocalNavOutlineDropdown button {
-    line-height: 2 !important;
   }
 
   /* 消除侧边栏顶部空分组占位与多余留白 */
@@ -141,7 +130,7 @@ html.dark {
   html.sidebar-auto-hidden .VPContent.has-sidebar {
     padding-left: 0 !important;
   }
-  /* 导航栏底线铺满整行，避免侧栏列对应的左侧一段缺失 */
+  /* 导航栏底线铺满整行，避免侧栏列对应的一段缺失 */
   html .VPNavBar.has-sidebar .divider {
     padding-left: 0 !important;
   }
@@ -149,13 +138,9 @@ html.dark {
   html.sidebar-auto-hidden .VPNavBar.has-sidebar {
     --vp-nav-col-offset: 0px !important;
   }
-  /* VitePress 1.x 导航栏左侧标题区默认透明，折叠后正文会透出与导航重叠；
-     关闭背景过渡，避免收起时正文先透出一瞬间再被背景盖住 */
-  html.sidebar-collapsed .VPNavBar.has-sidebar,
-  html.sidebar-auto-hidden .VPNavBar.has-sidebar,
+  /* 展开动画期间侧栏尚未就位，正文会短暂进入导航栏左侧区域，补全背景避免透出 */
   html.sidebar-animating .VPNavBar.has-sidebar {
     background-color: var(--vp-nav-bg-color);
-    transition: none;
   }
 }
 
