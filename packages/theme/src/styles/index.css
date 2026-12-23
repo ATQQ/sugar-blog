@@ -131,6 +131,8 @@ html.dark {
   html.sidebar-collapsed .VPNavBar.has-sidebar,
   html.sidebar-auto-hidden .VPNavBar.has-sidebar {
     --vp-nav-col-offset: 0px !important;
+    /* VitePress 1.x 导航栏左侧标题区默认透明，折叠后正文会透出与导航重叠 */
+    background-color: var(--vp-nav-bg-color);
   }
 }
 
