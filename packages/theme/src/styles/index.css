@@ -99,6 +99,12 @@ html.dark {
     border-bottom-color: transparent !important;
   }
 
+  /* VitePress 1.x 目录栏按钮行高为 24px（总高 48px），与 VitePress 2 / recommend 模式的
+     28px（总高 52px）不一致，导致与左侧首个分类底边错位；按 2 倍行高补齐 */
+  html .VPLocalNav .VPLocalNavOutlineDropdown button {
+    line-height: 2 !important;
+  }
+
   /* 消除侧边栏顶部空分组占位与多余留白 */
   .VPSidebar .group:not(:has(.text)),
   .VPSidebar .group:empty,
