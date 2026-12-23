@@ -128,16 +128,21 @@ html.dark {
   html.sidebar-auto-hidden .VPContent.has-sidebar {
     padding-left: 0 !important;
   }
+  /* 导航栏底线铺满整行，避免侧栏列对应的左侧一段缺失 */
+  html .VPNavBar.has-sidebar .divider {
+    padding-left: 0 !important;
+  }
   html.sidebar-collapsed .VPNavBar.has-sidebar,
   html.sidebar-auto-hidden .VPNavBar.has-sidebar {
     --vp-nav-col-offset: 0px !important;
-    /* VitePress 1.x 导航栏左侧标题区默认透明，折叠后正文会透出与导航重叠 */
-    background-color: var(--vp-nav-bg-color);
   }
-  /* 折叠后底部边框需铺满整行，避免侧栏列对应的左侧一段缺失 */
-  html.sidebar-collapsed .VPNavBar.has-sidebar .divider,
-  html.sidebar-auto-hidden .VPNavBar.has-sidebar .divider {
-    padding-left: 0 !important;
+  /* VitePress 1.x 导航栏左侧标题区默认透明，折叠后正文会透出与导航重叠；
+     关闭背景过渡，避免收起时正文先透出一瞬间再被背景盖住 */
+  html.sidebar-collapsed .VPNavBar.has-sidebar,
+  html.sidebar-auto-hidden .VPNavBar.has-sidebar,
+  html.sidebar-animating .VPNavBar.has-sidebar {
+    background-color: var(--vp-nav-bg-color);
+    transition: none;
   }
 }
 
