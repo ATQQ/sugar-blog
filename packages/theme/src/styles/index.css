@@ -88,8 +88,10 @@ html.dark {
 }
 
 @media screen and (min-width: 960px) {
-  .VPSidebar {
-    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), opacity 0.25s ease;
+  /* VitePress 1.x 的 scoped .VPSidebar 权重更高，需用 !important 覆盖，
+     否则实际是 opacity 0.5s + transform 0.25s，展开时侧栏到位后仍半透明闪烁 */
+  html .VPSidebar {
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), opacity 0.25s ease !important;
   }
 
   /* 消除侧边栏顶部空分组占位与多余留白 */
