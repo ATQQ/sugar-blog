@@ -253,9 +253,12 @@ function isThemeClientIndex(id: string, code: string) {
   // mkdist 会剥掉普通 // 注释，占位改用 /*! */ 以随产物保留
   if (!code.includes('/*! @sugarat/theme index */'))
     return false
-  return id.endsWith('theme/src/index.ts')
-    || id.endsWith('theme/dist/index.mjs')
-    || id.endsWith('theme/dist/index.js')
+  // Vite 8（VitePress 2.0）dev 下会给 node_modules 模块追加 `?v=<hash>` 查询参数，
+  // 直接 endsWith 会匹配失败导致补丁插件跳过，需先剥离查询串
+  const cleanId = id.split('?')[0]
+  return cleanId.endsWith('theme/src/index.ts')
+    || cleanId.endsWith('theme/dist/index.mjs')
+    || cleanId.endsWith('theme/dist/index.js')
 }
 
 function createPatchPlugin({ name, replacements }: { name: string; replacements: Record<string, string> }) {
