@@ -98,12 +98,17 @@ html.dark {
 }
 .VPSidebarItem .items > li {
   min-height: 0;
+  /* 激活指示条画在 li 左侧之外，overflow 裁切前先把盒子向左扩出，避免指示条被裁掉 */
+  margin-left: -1.125rem;
+  padding-left: 1.125rem;
   overflow: hidden;
   opacity: 1;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, visibility 0s linear;
 }
 .VPSidebarItem.collapsed .items > li {
   opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
 }
 
 @media screen and (min-width: 960px) {
@@ -149,13 +154,14 @@ html.dark {
   html.sidebar-auto-hidden .VPContent.has-sidebar {
     padding-left: 0 !important;
   }
-  /* 导航栏底线铺满整行，避免侧栏列对应的一段缺失 */
-  html .VPNavBar.has-sidebar .divider {
-    padding-left: 0 !important;
-  }
   html.sidebar-collapsed .VPNavBar.has-sidebar,
   html.sidebar-auto-hidden .VPNavBar.has-sidebar {
     --vp-nav-col-offset: 0px !important;
+  }
+  /* 收起后侧栏列底线会偏到视口左侧，只保留随 offset 内缩的主底线 */
+  html.sidebar-collapsed .VPNavBar.has-sidebar .divider::before,
+  html.sidebar-auto-hidden .VPNavBar.has-sidebar .divider::before {
+    content: none;
   }
   /* 展开动画期间侧栏尚未就位，正文会短暂进入导航栏左侧区域，补全背景避免透出 */
   html.sidebar-animating .VPNavBar.has-sidebar {
